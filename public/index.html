@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM — Customer Manager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-dot">C</div>
+      <span class="sidebar__logo-text">CRM</span>
+    </div>
+    <nav class="sidebar__nav">
+      <button class="nav-item active">
+        <span class="icon">👥</span> Customers
+      </button>
+      <button class="nav-item">
+        <span class="icon">📊</span> Analytics
+      </button>
+      <button class="nav-item">
+        <span class="icon">⚙️</span> Settings
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div>
+        <h1>Customers</h1>
+        <p>Manage your customer relationships</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat__label">Total Customers</div>
+        <div class="stat__value" id="statTotal">—</div>
+      </div>
+      <div class="stat accent">
+        <div class="stat__label">Active</div>
+        <div class="stat__value" id="statActive">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Leads</div>
+        <div class="stat__value" id="statLeads">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Active Revenue</div>
+        <div class="stat__value" id="statRevenue">—</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search" type="text" placeholder="Search by name, email or company…" />
+      </div>
+      <select id="statusFilter" class="filter-select">
+        <option value="">All status</option>
+        <option>Lead</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+      <button id="btnAdd" class="btn-add">+ Add Customer</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Deal Value</th>
+            <th>Source</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Modal Overlay ── -->
+<div id="overlay" class="overlay" style="display:none;">
+
+  <!-- Form Modal -->
+  <div id="formModal" class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Add new customer</h2>
+      <button id="modalClose" class="btn-close">✕</button>
+    </div>
+    <div id="globalErr" class="global-err" style="display:none;"></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field">
+          <label>Full name *</label>
+          <input id="fName" type="text" placeholder="e.g. Priya Sharma" />
+          <span id="errName" class="field-err" style="display:none;"></span>
+        </div>
+        <div class="field">
+          <label>Email *</label>
+          <input id="fEmail" type="email" placeholder="priya@company.com" />
+          <span id="errEmail" class="field-err" style="display:none;"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Phone</label>
+          <input id="fPhone" type="text" placeholder="+91 98765 43210" />
+        </div>
+        <div class="field">
+          <label>Company</label>
+          <input id="fCompany" type="text" placeholder="Company name" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Status</label>
+          <select id="fStatus">
+            <option>Lead</option>
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Deal value (₹)</label>
+          <input id="fDeal" type="number" min="0" placeholder="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Source</label>
+        <select id="fSource">
+          <option value="">Select source</option>
+          <option>Referral</option>
+          <option>Website</option>
+          <option>Cold Outreach</option>
+          <option>Event</option>
+          <option>Social Media</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="fNotes" placeholder="Any additional notes…"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="btnCancel" class="btn-cancel">Cancel</button>
+      <button id="btnSave"   class="btn-save">Add customer</button>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delModal" class="del-modal" style="display:none;">
+    <div class="del-icon">⚠️</div>
+    <h3>Delete customer?</h3>
+    <p>
+      <strong id="delName"></strong> from
+      <strong id="delCompany"></strong> will be permanently removed.
+    </p>
+    <div class="del-btns">
+      <button id="btnDelCancel"  class="btn-cancel">Cancel</button>
+      <button id="btnDelConfirm" class="btn-confirm-del">Yes, delete</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Toasts ── -->
+<div id="toasts" class="toast-wrap"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
