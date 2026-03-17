@@ -16,20 +16,20 @@ spec:
     spec:
       containers:
         - name: crm-app
-          image: test:1.0
+          image: cherry2104/2-tier-app:node-db
           ports:
             - containerPort: 3000
           env:
             - name: PORT
               value: "3000"
             - name: DB_HOST
-              value: "database-1.cydccqm041wu.us-east-1.rds.amazonaws.com"
+              value: "<RDS endpoint>"
             - name: DB_PORT
               value: "3306"
             - name: DB_USER
-              value: "admin"
+              value: "<DB_USER>"
             - name: DB_PASSWORD
-              value: "admin123"
+              value: "<DB_PASSWORD>"
             - name: DB_NAME
               value: "crm_db"
           resources:
